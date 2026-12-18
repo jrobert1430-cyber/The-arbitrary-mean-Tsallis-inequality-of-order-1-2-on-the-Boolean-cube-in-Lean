@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-12-18T08:17:27.564156+00:00",
+  "status": "COMPLETE",
+  "all_passed": true,
+  "band_count": 2,
+  "selected_band_count": 2,
+  "cover_interval": [
+    "25/256",
+    "33/50"
+  ],
+  "gaps": [],
+  "missing_oleans": [],
+  "stale_oleans": [],
+  "hygiene_counts": {
+    "sorry": 0,
+    "admit": 0,
+    "axiom": 0,
+    "unsafe": 0,
+    "implemented_by": 0,
+    "extern": 0,
+    "native_decide": 0,
+    "set_option_false": 0
+  },
+  "hygiene_violations": [],
+  "run_lean": true,
+  "observed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "sha256": {
+    "Conj39MidRho.lean": "d2860ef7882c64b15d8ff2318ac5c779390af52fe7217f1a639164bddd9911e8",
+    "Conj39.lean": "fdcabaabb6928fcf925a4da7970d924d56e6a7260bbda7035e859bbbe67fa8af"
+  },
+  "errors": []
+}

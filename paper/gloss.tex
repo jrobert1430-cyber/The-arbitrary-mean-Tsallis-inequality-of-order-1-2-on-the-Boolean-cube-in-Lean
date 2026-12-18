@@ -1,0 +1,27 @@
+What feature of a Boolean function makes its value informative under
+noise? A coordinate has two advantages. Its two labels are equally
+likely, and all its variation lies in the first Fourier level, which
+noise attenuates least among the nonconstant levels
+(Section~\ref{sec:signed}). The first advantage concerns the distribution
+before observation, the second the distribution after observation.
+Neither comparison alone settles the question. A constant, for
+instance, has no residual uncertainty at all, but observing the noisy
+input tells us nothing about its value.
+
+The distinction matters most when the mean is free to vary. At a
+fixed mean, maximizing the information amounts to minimizing the
+expected entropy of the posterior. Across means, the initial entropy
+changes as well. The theorem says that any reduction in posterior
+entropy achieved by a biased function is more than offset by the
+loss in initial entropy, provided the correlation is nonzero and
+imperfect. In the same range, among balanced functions only a coordinate
+and its complement attain equality.
+
+The main issue in the proof is how to use a bound at one correlation
+to control smaller correlations. The bound at $5/8$ contains more
+information than the extremal inequality itself. It quantifies, as
+a function of the mean, how far the posterior entropy lies above a
+specified lower threshold. We use part of this margin to strengthen
+the proposed inequality at $5/8$. The strengthened comparison has
+a smaller derivative, which makes it possible to rule out a first
+failure as the correlation decreases.

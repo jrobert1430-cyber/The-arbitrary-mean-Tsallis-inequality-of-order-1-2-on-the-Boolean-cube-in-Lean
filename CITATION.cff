@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite the artifact and manuscript below."
+title: "The arbitrary-mean Tsallis inequality of order 1/2 on the Boolean cube in Lean"
+type: software
+authors:
+  - given-names: Josh
+    family-names: Roberts
+version: 1.0.0
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - formal verification
+  - Tsallis mutual information
+  - Boolean functions
+  - Bellman dual certificates
+references:
+  - type: article
+    title: "A Proof of the Symmetric q-Stability Conjecture for Boolean Functions on [1/2, 9]"
+    authors:
+      - given-names: Adel
+        family-names: Javanmard
+      - given-names: Vahab
+        family-names: Mirrokni
+      - given-names: David P.
+        family-names: Woodruff
+    identifiers:
+      - type: other
+        value: "arXiv:2612.11578"
+    year: 2026

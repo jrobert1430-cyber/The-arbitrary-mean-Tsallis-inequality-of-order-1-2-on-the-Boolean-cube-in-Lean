@@ -1,0 +1,72 @@
+\section{Formalization and verification}\label{sec:verification}
+
+The formal counterpart of Theorem~\ref{thm:main} is \leanid{conj39 : MflConj39.Conj39Statement}
+in \leanid{Lib/Conj39.lean}. For $x,y\in\bcube$ (identified with $\cube$ via $x_i\mapsto 2x_i-1$), the
+transition kernel in the statement is
+\[
+  K_\rho^{(n)}(x,y)=
+  \prod_{i=1}^n\left(\frac{1+\rho}{2}\mathbf{1}_{x_i=y_i}
+                    +\frac{1-\rho}{2}\mathbf{1}_{x_i\ne y_i}\right).
+\]
+Thus the expression compared with the coordinate value is exactly
+\[
+ b\left(2^{-n}\sum_x g(x)\right)
+ -2^{-n}\sum_x b\left(\sum_y K_\rho^{(n)}(x,y)g(y)\right).
+\]
+We identify Boolean values with their indicators in the sums. The supplementary \leanid{Review.lean}
+spells out the entropy and the finite sums separately, quantifies over
+every Boolean function, and proves the equivalence with the library
+statement. Its final theorem applies the main result to this second
+formulation.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathematical step & Lean declaration\\
+\midrule
+Signed normalization and compression & \leanid{Conj39Central.conj39At_iff_central}\\
+Large degree-one weight & \leanid{Conj39NearQuadratic.monotone_high_weight}\\
+Endpoint lower bound & \leanid{Conj39B17cProfile.profile}\\
+Production estimate & \leanid{Conj39KyEnergy.production_central}\\
+Integer tests for rectangles & \leanid{Conj39WitnessCert.checkRect_sound}\\
+Joining the rectangles & \leanid{Conj39WitnessCover.joinM} and \leanid{joinX}\\
+Monotonicity of the endpoint bound & \leanid{Conj39AdaptiveMargin.g_monotoneOn}\\
+Cover of the mean interval & \leanid{Conj39RowAssembly.cover}\\
+Both signs of the correlation & \leanid{Conj39Rows.signed_band}\\
+Expanded theorem & \leanid{TsallisReview.audited}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the pointwise estimate, \leanid{Conj39WitnessBinary.sound}
+lifts an integer comparison to a universally quantified assertion on
+one rectangle. The rule \leanid{Conj39WitnessCover.of_check}
+propagates this assertion through the subdivision by induction on
+the tree, applying the two joining lemmas at internal vertices.
+The finite decisions use \texttt{decide +kernel}. The generated
+terms supply both the tree and the proofs of its numerical
+conditions. The proof requires no assumption about the optimization
+procedures used to find these terms.
+
+\paragraph{Reproduction.}
+The standalone Lean~4~\cite{deMouraUllrich2021} and
+Mathlib~\cite{mathlib2020} archive is available at
+\url{https://github.com/jrobert1430-cyber/conj39-lean}. It pins
+Lean~4.36.0 in \leanid{lean-toolchain} and Mathlib in
+\leanid{lake-manifest.json}. From its root, \texttt{python3 verify.py}
+builds and checks both formulations and their axioms, and
+\texttt{lake env lean Review.lean} checks the expanded formulation.
+\auditstatus{}
+
+\paragraph{Attribution and assistance.}
+The development uses \leanid{QStab} and \leanid{YuHalf} from the
+\href{https://github.com/google-research/symmetric-q-stability-lean}{formalization
+of symmetric $q$-stability} by Javanmard, Mirrokni and
+Woodruff~\cite[Appendix~L.1, Table~10]{JMW2026}.
+The archive identifies the upstream files in \leanid{NOTICE} and
+includes the Apache 2.0 license.
+AI assistants contributed to the mathematical arguments,
+certificate search, Lean source, debugging, and preparation of this
+manuscript. Wolfram Language was used for selected arithmetic
+cross-checks. The scope of the formal verification is the mathematical
+statement in \leanid{Lib/Conj39Statement.lean} and its expanded equivalent.

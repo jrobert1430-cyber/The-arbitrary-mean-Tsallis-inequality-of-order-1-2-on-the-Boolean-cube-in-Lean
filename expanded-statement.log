@@ -1,0 +1,3 @@
+'TsallisReview.statement_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'conj39' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TsallisReview.audited' depends on axioms: [propext, Classical.choice, Quot.sound]

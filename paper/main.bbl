@@ -1,0 +1,156 @@
+\begin{thebibliography}{10}
+
+\bibitem{AnantharamEtAl2017}
+Venkat Anantharam, Andrej Bogdanov, Amit Chakrabarti, T.~S. Jayram, and Chandra Nair.
+\newblock A conjecture regarding optimality of the dictator function under {Hellinger} distance.
+\newblock In {\em Information Theory and Applications Workshop ({ITA})}, San Diego, CA, 2017.
+\newblock \href{https://chandra.ie.cuhk.edu.hk/pub/papers/HC/hel-conj.pdf}{Author manuscript}.
+
+\bibitem{Beckner1975}
+William Beckner.
+\newblock Inequalities in {Fourier} analysis.
+\newblock {\em Annals of Mathematics}, 102(1):159--182, 1975.
+\newblock \url{https://doi.org/10.2307/1970980}.
+
+\bibitem{Bobkov1997}
+Sergey~G. Bobkov.
+\newblock An isoperimetric inequality on the discrete cube, and an elementary proof of the isoperimetric inequality in {Gauss} space.
+\newblock {\em The Annals of Probability}, 25(1):206--214, 1997.
+\newblock \url{https://doi.org/10.1214/aop/1024404285}.
+
+\bibitem{Bonami1970}
+Aline Bonami.
+\newblock {\'{E}}tude des coefficients de {Fourier} des fonctions de {$L^p(G)$}.
+\newblock {\em Annales de l'Institut Fourier}, 20(2):335--402, 1970.
+\newblock \url{https://doi.org/10.5802/aif.357}.
+
+\bibitem{Borell1982}
+Christer Borell.
+\newblock Positivity improving operators and hypercontractivity.
+\newblock {\em Mathematische Zeitschrift}, 180(2):225--234, 1982.
+\newblock \url{https://doi.org/10.1007/BF01318906}.
+
+\bibitem{Chang2002}
+Mei-Chu Chang.
+\newblock A polynomial bound in {Freiman}'s theorem.
+\newblock {\em Duke Mathematical Journal}, 113(3):399--419, 2002.
+\newblock \url{https://doi.org/10.1215/S0012-7094-02-11331-3}.
+
+\bibitem{ChenWatanabeYu2026}
+Jun Chen, Shun Watanabe, and Lei Yu.
+\newblock Symmetric noise stability on the hypercube: Order $1/2$, 2026.
+\newblock Preprint, \href{https://arxiv.org/abs/2612.13118}{arXiv:2612.13118} [cs.IT].
+
+\bibitem{ChenEtAl2026}
+Zijie Chen, Amin Gohari, Adel Javanmard, Honghao Lin, Vahab Mirrokni, Chandra Nair, and David~P. Woodruff.
+\newblock A proof of the most informative {Boolean} function conjecture, 2026.
+\newblock Preprint, \href{https://arxiv.org/abs/2609.24931}{arXiv:2609.24931} [cs.DS].
+
+\bibitem{CourtadeKumar2014}
+Thomas~A. Courtade and Gowtham~R. Kumar.
+\newblock Which {Boolean} functions maximize mutual information on noisy inputs?
+\newblock {\em IEEE Transactions on Information Theory}, 60(8):4515--4525, 2014.
+\newblock \url{https://doi.org/10.1109/TIT.2014.2326877}.
+
+\bibitem{deMouraUllrich2021}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean~4} theorem prover and programming language.
+\newblock In Andr{\'e} Platzer and Geoff Sutcliffe, editors, {\em Automated Deduction---{CADE} 28}, volume 12699 of {\em Lecture Notes in Computer Science}, pages 625--635, Cham, 2021. Springer.
+\newblock \url{https://doi.org/10.1007/978-3-030-79876-5_37}.
+
+\bibitem{FKN2002}
+Ehud Friedgut, Gil Kalai, and Assaf Naor.
+\newblock {Boolean} functions whose {Fourier} transform is concentrated on the first two levels.
+\newblock {\em Advances in Applied Mathematics}, 29(3):427--437, 2002.
+\newblock \url{https://doi.org/10.1016/S0196-8858(02)00024-6}.
+
+\bibitem{Garloff1986}
+J{\"u}rgen Garloff.
+\newblock Convergent bounds for the range of multivariate polynomials.
+\newblock In Karl Nickel, editor, {\em Interval Mathematics 1985}, volume 212 of {\em Lecture Notes in Computer Science}, pages 37--56, Berlin, Heidelberg, 1986. Springer.
+\newblock \url{https://doi.org/10.1007/3-540-16437-5_5}.
+
+\bibitem{JMW2026}
+Adel Javanmard, Vahab Mirrokni, and David~P. Woodruff.
+\newblock A proof of the symmetric $q$-stability conjecture for {Boolean} functions on $[1/2, 9]$, 2026.
+\newblock Preprint, \href{https://arxiv.org/abs/2612.11578}{arXiv:2612.11578} [cs.IT].
+
+\bibitem{Ky2026}
+Vu~Khac Ky.
+\newblock A proof of the asymmetric half-order noise stability conjecture on the {Boolean} cube, 2026.
+\newblock Preprint, \href{https://arxiv.org/abs/2612.22557}{arXiv:2612.22557} [cs.IT].
+
+\bibitem{KyTran2026}
+Vu~Khac Ky and Tuan Tran.
+\newblock Dictators are most informative, 2026.
+\newblock Preprint, \href{https://arxiv.org/abs/2609.24184}{arXiv:2609.24184} [cs.IT].
+
+\bibitem{Le2026}
+Linh V.~H. Le.
+\newblock The arbitrary-mean order-$1/2$ {Tsallis} mutual information inequality on the {Boolean} cube, 2026.
+\newblock Preprint, \href{https://arxiv.org/abs/2612.19222}{arXiv:2612.19222} [cs.IT].
+
+\bibitem{LeExtended2026}
+Linh V.~H. Le.
+\newblock Arbitrary-mean order-$1/2$ {Tsallis}, symmetric {$\Phi$}-entropy, and {Courtade--Kumar} stability on the {Boolean} cube and {Gaussian} space, 2026.
+\newblock Preprint, \href{https://hexagonmath.org/2612.02013v2}{Hexagon 2612.02013v2}, 14 December.
+
+\bibitem{LiMedard2021}
+Jiange Li and Muriel M{\'e}dard.
+\newblock {Boolean} functions: Noise stability, non-interactive correlation distillation, and mutual information.
+\newblock {\em IEEE Transactions on Information Theory}, 67(2):778--789, 2021.
+\newblock \url{https://doi.org/10.1109/TIT.2020.3041028}.
+
+\bibitem{MahdavifarBeirami2026}
+Hessam Mahdavifar and Ahmad Beirami.
+\newblock The most informative bit and beyond: A proof of the {Courtade--Kumar} conjecture and multibit extensions, 2026.
+\newblock Preprint, \href{https://arxiv.org/abs/2609.26444}{arXiv:2609.26444} [cs.IT].
+
+\bibitem{MooreKearfottCloud2009}
+Ramon~E. Moore, R.~Baker Kearfott, and Michael~J. Cloud.
+\newblock {\em Introduction to Interval Analysis}.
+\newblock Society for Industrial and Applied Mathematics, Philadelphia, PA, 2009.
+\newblock \url{https://doi.org/10.1137/1.9780898717716}.
+
+\bibitem{MosselEtAl2006}
+Elchanan Mossel, Ryan O'Donnell, Oded Regev, Jeffrey~E. Steif, and Benny Sudakov.
+\newblock Non-interactive correlation distillation, inhomogeneous {Markov} chains, and the reverse {Bonami--Beckner} inequality.
+\newblock {\em Israel Journal of Mathematics}, 154:299--336, 2006.
+\newblock \url{https://doi.org/10.1007/BF02773611}.
+
+\bibitem{ODonnell2014}
+Ryan O'Donnell.
+\newblock {\em Analysis of {Boolean} Functions}.
+\newblock Cambridge University Press, Cambridge, 2014.
+\newblock \url{https://doi.org/10.1017/CBO9781139814782}.
+
+\bibitem{Samorodnitsky2016}
+Alex Samorodnitsky.
+\newblock On the entropy of a noisy function.
+\newblock {\em IEEE Transactions on Information Theory}, 62(10):5446--5464, 2016.
+\newblock \url{https://doi.org/10.1109/TIT.2016.2584625}. Theorem numbering follows \href{https://arxiv.org/abs/1508.01464}{arXiv:1508.01464}.
+
+\bibitem{mathlib2020}
+{The mathlib Community}.
+\newblock The {Lean} mathematical library.
+\newblock In Jasmin Blanchette and C{\u{a}}t{\u{a}}lin Hri{\c{t}}cu, editors, {\em Proceedings of the 9th {ACM} {SIGPLAN} International Conference on Certified Programs and Proofs ({CPP} '20)}, pages 367--381, New York, NY, 2020. ACM.
+\newblock \url{https://doi.org/10.1145/3372885.3373824}.
+
+\bibitem{Tsallis1988}
+Constantino Tsallis.
+\newblock Possible generalization of {Boltzmann}--{Gibbs} statistics.
+\newblock {\em Journal of Statistical Physics}, 52(1--2):479--487, 1988.
+\newblock \url{https://doi.org/10.1007/BF01016429}.
+
+\bibitem{Yu2023}
+Lei Yu.
+\newblock On the {$\Phi$}-stability and related conjectures.
+\newblock {\em Probability Theory and Related Fields}, 186(3--4):1045--1080, 2023.
+\newblock \url{https://doi.org/10.1007/s00440-023-01209-5}.
+
+\bibitem{YuLocal}
+Lei Yu.
+\newblock Local optimality of dictator functions with applications to {Courtade--Kumar} and {Li--M{\'e}dard} conjectures, 2026.
+\newblock Extended version, \href{https://arxiv.org/abs/2410.10147v5}{arXiv:2410.10147v5} [math.PR].
+
+\end{thebibliography}

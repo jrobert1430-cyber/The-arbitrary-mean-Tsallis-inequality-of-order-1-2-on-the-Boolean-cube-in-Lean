@@ -1,0 +1,258 @@
+\section{Checking the scalar inequalities}\label{sec:rowcertificate}
+
+The scalar criterion separates the variables in a useful way.
+For a fixed mean, the chain inequality must hold for every possible
+posterior value, whereas the rate inequality must hold for every
+correlation. We can check these two requirements separately as
+long as they use the same coefficients. The remaining freedom is
+to let those coefficients depend on the mean.
+
+The file \leanid{CERTIFICATES.md} in the archive gives the exact
+parameters and links each row to its proof. The table partitions $[0,9/10]$ into 71 closed mean
+intervals $[\ell,h]$ with disjoint interiors. Each row gives
+$(\theta,b,c,\ell,A,\alpha,\eta)$ for the entire interval. The
+first 17 intervals, ending at $1/2$, use $\theta=0$. The next 54
+use positive weights. Two consecutive rows illustrate the transition.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$[\ell,h]$ & $\theta$ & $b$ & $c$ & $A$ & $\alpha$ & $\eta$\\
+\midrule
+$[0.495,0.5]$ & $0$ & $0.786$ & $-0.276$ & $0.505$ & $3.497$ & $1.444$\\
+$[0.5,0.51]$ & $0.00301$ & $0.784607$ & $-0.280187$ & $0.5$ & $3.444743$ & $1.426369$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example, in the second row the comparison value at $r_*$ is
+$0.99699\,\delta(r_*)$. The endpoint calculation must justify this
+reduction even at $m=1/2$. Each row has its own proof, so either
+row applies at a shared endpoint. All entries are rational.
+
+\subsection{The first Fourier level}
+Write $m=\mathbb E f$, $w=W_1(f)$ and $\tau=1-\ell$. In the remaining
+case $w<37/40$. Following Ky~\cite[Lemma~E.3]{Ky2026}, put
+$f_{\mathrm{odd}}(x)=(f(x)-f(-x))/2$. This projection preserves all
+degree-one coefficients. Since it takes values in $\{-1,0,1\}$,
+\[
+ w\le \E f_{\mathrm{odd}}^2=\E|f_{\mathrm{odd}}|
+ =\mathbb P(f(X)\ne f(-X))\le 2\mathbb P(f(X)=-1)=1-m\le\tau.
+\]
+The reason to sharpen this estimate is visible in
+Lemma~\ref{lem:energy}. Increasing $A$ increases the term subtracted
+from the production bound. In particular a bound sufficient to
+exclude a coordinate can still be too weak to exclude a contact.
+We obtain more information from the distribution of the linear
+part of $f$. Its variance alone says nothing about how often it is
+large, but its characteristic function factors over the independent
+signs of the cube.
+
+For the stronger bounds we use the following characteristic-function
+test of Ky~\cite[Appendix~E.2.1, (E.10)--(E.13)]{Ky2026}. We use
+a different set of rows and adapt the mesh to each row. Each supplies integers
+$M,k>0$, $l,B\ge0$, $y,z$ and pairs $(T_j,C_j)$ with rational
+$0\le T_j\le 1.74k/M$. The checks are
+\begin{align*}
+ \max(0,Mx-l)&\le z+B x^2+\sum_j C_j\cos(T_jx) \qquad(x\ge0),\\
+ z+B+\sum_j d_j&\le y,\qquad
+ d_j=\begin{cases}
+ 0 & C_j<0,\ T_jM\le 1.57 k,\\
+ |C_j|\exp(-T_j^2/2)&\text{otherwise}.
+ \end{cases}
+\end{align*}
+They imply $w\le \max(k\tau,y+l\tau)^2/M^2$. Indeed, if
+$\sqrt w> k\tau/M$, let $S$ be the degree-one projection of $f$
+divided by $\sqrt w$. Every coefficient of $S$ has absolute value
+at most $(1-m)/\sqrt w\le M/k$, by subtracting the constant $1$
+before taking the Fourier coefficient. Hence
+$\mathbb E\cos(T_j S)$ is a product of cosines with arguments in
+$[-1.74,1.74]$. The bound $|\cos v|\le\exp(-v^2/2)$ on this interval
+and nonnegativity on $[-1.57,1.57]$ give
+$C_j\mathbb E\cos(T_j S)\le d_j$. The cosine bound follows by
+integrating $\tan v\ge v$ up to $\pi/2$ on the positive half-axis.
+Beyond $\pi/2$ the absolute cosine is at most $1.74-\pi/2<0.17$,
+less than $\exp(-1.74^2/2)$. Since $S$ is odd,
+$\mathbb E(f_{\mathrm{odd}}S)=\sqrt w$. Use
+$M f_{\mathrm{odd}}S\le l|f_{\mathrm{odd}}|+\max(0,M|S|-l)$ and $\mathbb E S^2=1$ to conclude.
+
+For the pointwise test the right side has second derivative bounded
+above by $K=2B+\sum_j |C_j|T_j^2$. On a mesh interval of width
+$\Delta$, we require a margin of $K\Delta^2/8$ at both endpoints.
+Linear interpolation and convexity of the positive part then give
+the inequality on the interval. Beyond the last knot a value and
+slope comparison with $z+Bx^2-\sum_j|C_j|$ suffices, since $B\ge0$.
+
+In \leanid{Conj39FourierRows} the $53$ strengthened first-level
+bounds use $18$ distinct characteristic-function rows. Their meshes contain $919$ intervals
+in total. The endpoints are multiples of $1/256$, and each interval
+uses its own width in the curvature bound. For example, the first row
+uses $16$ intervals on $[0,2]$, with a width of $1/32$ on the
+first interval and a quadratic tail bound beyond $2$.
+
+At a mesh point a cosine argument has the form $v=n/256000$.
+For $0\le n\le 26214400$, put $Q=2(256000\cdot 2^{24})^2$ and use
+\[
+ A_0=2Q-n^2,\qquad
+ A_{j+1}=\left\lfloor 2(A_j-Q)^2/Q\right\rfloor .
+\]
+Then $A_0/Q-1=1-(v/2^{24})^2/2$. The initial error is at most
+$(v/2^{24})^4/24$. Each doubling multiplies the error by at most
+four and adds at most $1/Q$, since the values $A_j/Q-1$ stay in
+$[-1,1]$. After $24$ doublings the error is at most $1/50000000$.
+Rounding down to the $10^{-9}$ grid and allowing $21$ grid units
+on either side gives an enclosure. Outside the certified argument
+range the checker uses $[-1,1]$. To bound $\exp(-a)$ from above,
+the checker rounds the successive terms of the exponential series
+for $a\ge0$ down on the same grid through degree $27$ and takes
+the reciprocal of their sum with upward rounding. The cosine
+enclosure and the interpolation step are justified in
+\leanid{Conj39CosineGrid.approx_spec} and \leanid{Conj39CosineMesh.mesh}.
+
+\subsection{Pointwise comparison by chains}
+The shortest certificate for~\eqref{eq:witness} uses the chord
+joining the two endpoints. This is especially effective near $x=m$,
+where both sides vanish to second order. Dividing out their common
+quadratic factor avoids comparing two small numbers by subtraction.
+Farther from the diagonal a single chord may underestimate the arc
+length too severely. Inserting intermediate points increases the
+polygonal length by the triangle inequality, strengthening the
+right side of~\eqref{eq:witness} without changing any coefficient
+in the rate estimate.
+
+We retain Ky's convex upper bound for the normalized remainder
+$J$~\cite[Appendix~E.3.1]{Ky2026}. The lower bound is where the two
+calculations differ. Ky encloses the integral defining $F$ to
+bound its secant slope. Here the fourth-root coordinates give
+a lower bound for each segment by algebra alone.
+
+For $x\ne m$ put $s=|x-m|$. Rationalizing both square-root
+remainders gives $V(x)=s^2 J(m,x)$ with
+\[
+ J(m,x)=\sum_{\sigma=\pm1}
+ \frac{1}{4\sqrt{1+\sigma m}
+   (\sqrt{1+\sigma m}+\sqrt{1+\sigma x})^2}.
+\]
+Each summand is log-convex, since its logarithm is a constant
+minus positive multiples of logarithms of positive concave functions.
+Continuity extends convexity to $x=\pm1$. Thus the bilinear interpolant
+$J^+$ of four corner upper bounds dominates $J$ on each rectangle.
+
+The chord from $p$ to $q$ has length
+$|q-p|\sqrt{2(g_+^2+g_-^2)}$, where
+\[
+ g_\sigma=\frac{1}{(a^{1/4}+d^{1/4})(\sqrt a+\sqrt d)},\qquad
+ a=1+\sigma p,\quad d=1+\sigma q.
+\]
+The plus term decreases in both endpoints and the minus term
+increases. Evaluating them at their respective minimizing corners
+yields a lower slope $L$. On rectangles using one chord the check is
+\[
+ 2bL+c\ge\alpha J_{\max}+\eta s_{\max}^2J_{\max}^2 .
+\]
+Here the maxima are over the corners using upper enclosures.
+Otherwise all the fixed increasing knots lie strictly between the
+two endpoint intervals. Summing each segment width times its lower
+slope yields an affine lower bound $T$ on the chain length.
+In this case $s$ is affine as well. We check
+\[
+ 2bT+cs-\alpha s J^+-\eta s^3(J^+)^2\ge0.
+\]
+For each coordinate use its two nonnegative barycentric weights.
+Represent each bilinear quantity by its four corner values times
+the corresponding products of weights. Multiply terms of lower
+degree by powers of the two weight sums, both equal to one, to make
+the expression homogeneous of degree five in each pair. All 36
+coefficients are checked to be nonnegative by integer convolution,
+so the polynomial is nonnegative throughout the rectangle by the
+Bernstein coefficient criterion~\cite{Garloff1986}.
+The table has $b,\alpha,\eta\ge0$. Thus substituting the
+lower bound $T$ and the upper bound $J^+$ is valid. Multiplying by
+$s$ gives~\eqref{eq:witness}. The one-chord test instead uses multiplication
+by $s^2$.
+
+We use outward rounding as in interval
+arithmetic~\cite{MooreKearfottCloud2009}. The checker verifies root
+enclosures by integer square comparisons on a $2^{-48}$ grid. For a slope
+lower bound it needs upper bounds on roots in denominators.
+For an upper bound on $J$ it uses lower bounds on those roots.
+
+The mean intervals contain $6\,778$ single-chord rectangles and
+$39\,767$ rectangles with interior knots. Each interior segment
+contributes its certified slope times its length, rounded down to
+a multiple of $2^{-48}$ before summation. The binary partition
+passes both endpoints of each coordinate from parent to children.
+At a split the two children share the cut coordinate, so the
+closed boxes cover the parent even at the cut. The $46\,545$
+leaves are grouped into $8\,131$ kernel decisions. The soundness
+theorem for the integer tests and the two joining lemmas then
+give the required inequality for every admissible point.
+
+\subsection{The weighted endpoint}
+For a fixed choice of $\theta$, the only part of the endpoint
+comparison that varies with the mean is the difference between the
+Bellman lower bound and the initial entropy in signed coordinates.
+Proving that this difference is increasing locates the worst case
+at the left endpoint. This reduces a continuum of strict comparisons
+to one value per weighted interval.
+
+Set $\varphi(m)=U((1-m)/2)+U((1+m)/2)-D(m)$. The difference $G-\varphi$
+is constant on each strip. The Lean proof encloses $\varphi'$ on $64$
+initial intervals partitioning $[1/2,9/10]$. Whenever an enclosure
+fails to certify strict positivity, the checker bisects and tests
+both halves, allowing up to seven levels of subdivision. The
+resulting positivity proof makes $\varphi$ nondecreasing throughout this
+range. It remains to verify $G(\ell;\theta)>0$ at the left endpoint of
+each of the $54$ weighted strips. At a shared endpoint each strip
+uses its own value of $\theta$. These two steps are
+\leanid{g_monotoneOn} and \leanid{margin_weightedStrip} in
+\leanid{Conj39AdaptiveMargin}.
+
+The scalar calculation uses the very same profile as the Bellman
+proof. The equality \leanid{profile_agrees} in the module for the
+weighted interval is proved by reflexivity. This matters because
+a nearby profile could still satisfy every derivative check but
+fail to give~\eqref{eq:anchor}.
+
+\subsection{The rate polynomial}
+
+A last contact can occur at any interior correlation, so a list
+of positive values of the rate polynomial would be inconclusive.
+As in Ky's alternative check of (E.15)~\cite[Appendix~E.6.2]{Ky2026},
+we use a shifted Bernstein basis~\cite{Garloff1986} whose elements
+have a known sign throughout the interval. The identities for
+our 71 intervals are proved in \leanid{Conj39RateCertificates}.
+
+Let $v=1887/2000$. For each row the formal proof expands
+the expression in~\eqref{eq:poly} in the form
+\[
+ P(u)=\sum_{i=0}^{N}p_i (u-v)^i(1-u)^{N-i}
+\]
+with positive rational $p_i$. The degree used is $N=9$ for the
+first 17 rows and $N=19$ for the remaining 54. Lean proves the
+polynomial identities by ring normalization. The term $i=0$ is
+strictly positive for $v\le u<1$, and every other term is
+nonnegative. Thus the test includes $u=v$ and does not require
+a uniform positive lower bound as $u$ approaches one.
+
+\subsection{Conclusion of the proof}
+The choice of a row depends only on the mean of the original
+function. In particular it stays fixed as the correlation varies
+in the last-contact argument. This is why neither continuity of
+the coefficients across rows nor a single common comparison curve
+for all means is required.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $25/256<r<5/8$, Corollary~\ref{cor:central} reduces the
+claim to monotone sign functions of mean in $[0,9/10)$ other
+than signed coordinates. Theorem~\ref{thm:wide} handles
+$W_1(f)\ge37/40$. Otherwise take a row containing $m$.
+The first-level bound gives $W_1(f)\le A$. The rectangle checks
+give~\eqref{eq:witness}, the weighted rows satisfy~\eqref{eq:margin},
+and the polynomial comparison gives~\eqref{eq:poly}.
+Theorem~\ref{thm:rows} yields the required strictness.
+Section~\ref{sec:induction} describes the other ranges, including
+both ends of this open interval. Reflection returns the result for
+negative correlation. Direct substitution gives the converse
+equality implication.
+\end{proof}

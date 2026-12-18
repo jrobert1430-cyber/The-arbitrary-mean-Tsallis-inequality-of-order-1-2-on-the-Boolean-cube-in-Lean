@@ -1,0 +1,74 @@
+NOTICE
+======
+
+This repository distributes a standalone Lean 4.36.0 formalization of
+Conjecture 3.11 (conj:tsallis_half / Conj39) under the Apache License, Version 2.0.
+
+Third-Party Upstream Attribution
+--------------------------------
+The following 53 files in Lib/QStab/ and Lib/YuHalf/ are derived from
+the upstream symmetric-q-stability-lean project and remain:
+  Copyright 2026 Google LLC
+  Licensed under the Apache License, Version 2.0
+
+  - Lib/QStab/Analysis/DFun.lean
+  - Lib/QStab/Basic/Defs.lean
+  - Lib/QStab/Fourier/Basic.lean
+  - Lib/QStab/Spec.lean
+  - Lib/QStab/Stage1/Compression.lean
+  - Lib/QStab/Stage2/Conditions.lean
+  - Lib/QStab/Stage2/Coordinate.lean
+  - Lib/QStab/Stage2/Defs.lean
+  - Lib/QStab/Stage2/Induction.lean
+  - Lib/QStab/Stage2/PairExpr.lean
+  - Lib/QStab/Stage2/Splitting.lean
+  - Lib/YuHalf/Bridge/Endpoint.lean
+  - Lib/YuHalf/Cert/Ball96.lean
+  - Lib/YuHalf/Cert/Ball96Sound.lean
+  - Lib/YuHalf/Cert/CertContracts.lean
+  - Lib/YuHalf/Cert/Check0Eval.lean
+  - Lib/YuHalf/Cert/Check1Eval.lean
+  - Lib/YuHalf/Cert/Check2All.lean
+  - Lib/YuHalf/Cert/Check2Eval.lean
+  - Lib/YuHalf/Cert/Check3Eval.lean
+  - Lib/YuHalf/Cert/Check4All.lean
+  - Lib/YuHalf/Cert/Check4Eval.lean
+  - Lib/YuHalf/Cert/Jet.lean
+  - Lib/YuHalf/Cert/JetSound.lean
+  - Lib/YuHalf/Cert/KernelEval.lean
+  - Lib/YuHalf/Cert/ProfileEval.lean
+  - Lib/YuHalf/Cert/YTable.lean
+  - Lib/YuHalf/Cert/YTableValid.lean
+  - Lib/YuHalf/Check2/Reg123_Analytic.lean
+  - Lib/YuHalf/Check2/Reg123_Ball.lean
+  - Lib/YuHalf/Check2/Reg123_Reg1.lean
+  - Lib/YuHalf/Check2/Reg123_Reg2.lean
+  - Lib/YuHalf/Check2/Reg123_Reg3aSmooth.lean
+  - Lib/YuHalf/Check2/Reg123_Reg3abQuad.lean
+  - Lib/YuHalf/Check2/Reg123_Reg3c.lean
+  - Lib/YuHalf/Check2/Reg4_4a.lean
+  - Lib/YuHalf/Check2/Reg4_4b.lean
+  - Lib/YuHalf/Check2/Reg4_Common.lean
+  - Lib/YuHalf/Check2/Regions123.lean
+  - Lib/YuHalf/Check2/Theorem51.lean
+  - Lib/YuHalf/Duality/CSReduction.lean
+  - Lib/YuHalf/Duality/Check4.lean
+  - Lib/YuHalf/Duality/Check4Helpers.lean
+  - Lib/YuHalf/Induction/Check3.lean
+  - Lib/YuHalf/Induction/Main.lean
+  - Lib/YuHalf/Kernel/Check0.lean
+  - Lib/YuHalf/Kernel/Defs.lean
+  - Lib/YuHalf/Profile/Check1.lean
+  - Lib/YuHalf/Profile/IsoHelpers.lean
+  - Lib/YuHalf/Profile/IsoProfile.lean
+  - Lib/YuHalf/Profile/NewtonOk.lean
+  - Lib/YuHalf/Profile/YTableSound.lean
+  - Lib/YuHalf/Spec.lean
+
+Toolchain and External Lake Dependencies
+----------------------------------------
+Lean 4 (leanprover/lean4:v4.36.0) and Mathlib4 (commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
+are fetched by elan / lake at build time under their respective upstream Apache-2.0 licenses.
+
+The distribution also includes the 533 generated certificate data modules
+under Lib/YuHalf/Cert/Data/ from the upstream YuHalf development.

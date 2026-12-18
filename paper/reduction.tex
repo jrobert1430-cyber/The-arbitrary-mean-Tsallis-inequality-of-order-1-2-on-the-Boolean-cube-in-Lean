@@ -1,0 +1,173 @@
+\subsection{Extreme bias at every interior correlation}
+\label{subsec:extreme}
+
+The two square roots in the entropy play different roles at extreme
+bias. If one label has probability $c\ll1$, a variance estimate for
+its square root would lose a factor of order $c^{-3/2}$. For the
+other label the corresponding factor stays bounded. We therefore
+apply the power-mean inequality to the rare label and reserve the
+variance estimate for its complement. This choice gives a single
+argument for every interior correlation. Le~\cite[Section~5.1]{Le2026}
+applies reverse hypercontractivity to both labels for $c\le23/500$
+and $0<r\le1/2$. Ky~\cite[Appendix~E.4.3, Lemma~E.6]{Ky2026}
+separates the rarer label at the same threshold $c\le1/20$ as
+here, for $0<r\le\sqrt{8/9}$. We give the estimates that extend
+this argument to $r<1$.
+
+\begin{theorem}[Extreme bias]
+\label{thm:extreme}
+Let $0<|\rho|<1$. If $\min(\E[g],1-\E[g])\le1/20$, the inequality in~\eqref{eq:main_ineq} is strict.
+\end{theorem}
+\begin{proof}
+By reflection and exchange of labels take $0<\rho<1$ and $c=\E[g]\le1/20$. A constant has zero information, so suppose $c>0$. Set $s=\rho^2$, $p=1-s/2$. For the two-point space the reverse hypercontractive
+inequality~\cite[Theorem~3.2]{MosselEtAl2006} takes the following
+form (\leanid{bellmanK_ge_powerMean})
+\[
+  K_\rho(u,v)\ge\left((u^p+v^p)/2\right)^{1/(2p)}
+  \qquad(u,v\ge0),
+\]
+where $K_\rho$ is defined in~\eqref{eq:bellman_kernel}. The right side is the normalized $\ell^{2p}$ norm of the two square roots. Taking expectations and applying the triangle inequality to that norm gives the induction step for
+$\E[\sqrt{T_\rho h}]\ge(\E[h^p])^{1/(2p)}$ for nonnegative $h$. For Boolean $g$ the right side equals $c^{1/(2-s)}$.
+
+Write $L=-\log c$ and $x=Ls/(4-2s)$. Since $\sqrt c\le0.224$ and $\sqrt c\,L\le0.672$, we get
+\[
+ \sqrt c-\E[\sqrt{T_\rho g}]
+ \le\sqrt c\,(1-e^{-x})
+ \le\frac{\sqrt c\,Ls}{4-2s+Ls/2}
+ \le\frac{0.672s}{4-s/2}
+ \le (0.168+0.024s)s.
+\]
+For the log estimate set $z=\sqrt c$ and $a=\sqrt{1/20}$. The bound $\log(a/z)\le a/z-1$ gives $zL\le z\log20+2(a-z)\le3a$, using $\log20<3$. The exponential estimate follows by differentiating $(2+x)e^{-x}-(2-x)$, which vanishes at zero and has nonnegative derivative. For the penultimate inequality expand $4-s/2=(4-2s)+3s/2$ and use the bounds on $\sqrt c\,L$ and $\sqrt c$ separately. The last step uses $s(1-s)\ge0$.
+
+For the complementary square root, put $y=\sqrt{1-c}$ and
+$u=\sqrt{1-T_\rho g}$. Since $\E u^2=y^2$, rationalizing gives
+$y-\E u=\E[(y-u)^2]/(2y)\le\mathrm{Var}(T_\rho g)/(2y^3)$.
+We can therefore use the variance bound $V$ of
+Section~\ref{subsec:regime1}. The first branch of $\psi_{\mathrm{alg}}$ gives $\psi_{\mathrm{alg}}(c)\le(7/10)(2c)^{3/4}\le1/8$, and $2(1-c)^{3/2}\ge1.84$. Hence
+\[
+ \sqrt{1-c}-\E[\sqrt{1-T_\rho g}]
+ \le \frac{V}{2(1-c)^{3/2}}
+ \le \frac{s}{1.84}\left(\frac{1-s}{64}+\frac{s}{20}\right)
+ \le (0.0085+0.019s)s.
+\]
+Adding and retaining the first two positive terms in the series
+for $\sqrt2-D(\rho)$~\cite[Lemma~4.7(2)]{JMW2026} gives
+\[
+ s_1(c)-\E[s_1(T_\rho g)]
+ \le (0.1765+0.043s)s
+ < \sqrt2\left(\frac18+\frac{5s}{128}\right)s
+ \le \sqrt2-D(\rho).
+\]
+Multiplying by two proves the claim.
+\end{proof}
+
+Sorting each coordinate fiber preserves the mean and can only
+increase the information. For uniqueness we must also know whether
+sorting can turn a different extremizer into a coordinate.
+
+\begin{corollary}[Compression]
+\label{cor:central}
+Fix $0<\rho<1$ and $n\ge1$. The conclusion of Theorem~\ref{thm:main}
+at $(n,\rho)$, including its equality characterization, is equivalent
+to the strict inequality
+\[
+  D(\E[f])-\E[D(T_\rho f)]<\sqrt{2}-D(\rho)
+\]
+for every monotone $f\colon\cube\to\{-1,1\}$ with $0\le\E[f]<9/10$ that is not a signed coordinate.
+\end{corollary}
+\begin{proof}
+For $f=2g-1$ the displayed inequality is the strict form of~\eqref{eq:main_ineq}
+divided by two, giving one implication. Conversely, changing the output sign preserves the gap since $D$ is even. Take $\E[f]\ge0$ and apply Theorem~\ref{thm:extreme} when $\E[f]\ge9/10$. Otherwise sort each coordinate fiber so that its larger value lies on the positive side. These compressions take $f$ to a monotone Boolean function of the same mean with no greater expected output $D$. A strict inequality after compression suffices. If the compressed function is a signed coordinate, equality before compression would force equality in compression. By the equality clause of~\cite[Lemma~4.4(1)--(3)]{JMW2026}
+(\leanid{QStab.compression_main}), the original function then differs
+only by coordinate reflections and is itself a signed coordinate.
+Direct substitution gives the converse.
+\end{proof}
+
+\subsection{When one coordinate dominates}
+
+The closer $f$ is to a coordinate, the smaller the strict gap
+we can expect. We first remove the region of very large degree-one
+weight. Throughout the proof of the next theorem $\rho$ is positive,
+$Z=T_\rho f$, and the decimal constants are exact rationals.
+\begin{theorem}[Large degree-one weight]\label{thm:wide}
+Suppose $n\ge1$, $25/256\le\rho\le5/8$, $w=W_1(f)\ge37/40$ and $f$ is not a signed coordinate. If $f$ is monotone or $\rho\le3/10$, then $G_\rho(f)>0$.
+\end{theorem}
+\begin{proof}
+We follow the coordinate split of Ky~\cite[Appendix~E.4.2]{Ky2026}. We use a fourth moment of the error at small correlations and a Bellman estimate on the section at larger correlations.
+
+A large first-level weight could, in principle, be distributed over
+many coordinates. The Boolean constraint prevents this here. We
+first show that one Fourier coefficient is close to one in absolute
+value. The deficit of this coefficient then measures exactly twice
+the probability of disagreement with the corresponding signed
+coordinate. This gives a scale on which to compare the main term
+and the error even as both tend to zero.
+
+The structural principle is that of Friedgut, Kalai and
+Naor~\cite{FKN2002}. For the three quantitative bounds we adapt
+Javanmard, Mirrokni and Woodruff~\cite[Lemma~4.8(1)]{JMW2026},
+who treat balanced monotone functions. The proofs in
+\leanid{SmallRhoV2FKN} allow arbitrary means and take the maximum
+over absolute values. Write $\beta=\max_i|\hat f(\{i\})|$ and $a=1-\beta$. For $\beta\le0.1$, the bound $1-w\ge0.1435w(w-\beta^2)$ contradicts $w\ge0.925$. For $0.1\le\beta\le0.9$, the estimate $w\le1-\beta+\beta^2$ gives $w\le0.91$. Thus $0<a<0.1$, with positivity following from the exclusion of signed coordinates. The bound $w\le(1-a)^2+a\sqrt{3a}$ and $\sqrt{3a}\le0.194+3.88a$ give $a<0.048$ by checking the endpoints of $[0.048,0.1]$ in the convex quadratic upper bound. In particular $w\le1-1.56a$.
+
+\smallskip\noindent\emph{The range $\rho\le0.3$.}
+Choose a signed coordinate $d$ with $\E[df]=1-a$. Write $e=f-d$, $U=T_\rho e$ and $s=\rho^2$. Then $|m|\le a$, so $m^2\le0.05a$. Parseval and self-adjointness give, for $|t|\le1$,
+\begin{align*}
+ \E[(T_t f)^2]&\le m^2+t^2-1.56(1-t^2)t^2a,\\
+ \E[(T_t e)^2]&=\E[(T_t f)^2]-t^2+2t^2a .
+\end{align*}
+For a coordinate, $Z^2$ is identically $s$. Thus the loss in the
+second moment is useful only if the fluctuations of $Z^2$ around
+$s$ are small enough. We control those fluctuations by estimating
+the fourth moment of the smoothed disagreement.
+In particular $\E[Z^2]\le m^2+s-1.41sa$ and $\E[U^2]\le0.104a$. The two-to-four hypercontractive inequality~\cite{Bonami1970,Beckner1975} at $1/\sqrt3$ yields
+\[
+ \E[U^4]\le \E[(T_{\sqrt3\rho}e)^2]^2
+ \le (0.05+2.59s)^2a^2\le0.045sa.
+\]
+The last step uses $(0.05+2.59s)^2\le0.9s$, verified at the two endpoints by convexity. Since $Z=\rho d+U$, we have $(Z^2-s)^2\le5.6sU^2+3.5U^4$, hence $\E[(Z^2-s)^2]\le0.75sa$.
+
+Put $v=\sqrt{1-s}$, $b=D(\rho)$ and $M=4bv$. For $|z|\le1$, put $u=\sqrt{1-z^2}$ and $c=D(z)$. Rationalizing twice gives
+\[
+ M(b-c)=z^2-s+(v-u)^2+2v(b-c)^2
+ \le z^2-s+1.5(z^2-s)^2 .
+\]
+Indeed $v+u\ge0.95$ and $b+c\ge2.39$. Also $0.1767M\ge1-2s$ by $v\ge1-s$ and $b\ge1.41-s/2$. Using $\sqrt2-D(m)\ge0.1767m^2$ and taking expectations gives
+$M G_\rho(f)\ge (1.41-1.5\cdot0.75)sa-2sm^2>0$.
+
+\smallskip\noindent\emph{The range $0.3\le\rho\le5/8$ for monotone $f$.}
+Monotonicity gives a more precise description of the disagreement.
+On each fiber the function either follows the chosen coordinate or
+is constant. The indicator of the constant fibers has small mean,
+so the first-level estimate for rare events applies once more.
+Split at a maximizing coordinate, writing $f=h_0+x_i(1-|h_0|)$, where $h_0=(f_++f_-)/2$ is the average of the two sections. Then $g_0=|h_0|$ is Boolean with values in $\{0,1\}$ and mean $a$. Set $t=T_\rho g_0$ and $h=T_\rho h_0$. Since $|h|\le t$, evenness and concavity of $D$ give
+\[
+ \E_{x_i}D(Z)\ge P(t):=\tfrac12\big[D(t+\rho(1-t))+D(t-\rho(1-t))\big].
+\]
+The Bellman estimate \leanid{SmallRhoV2HC.W1_le_psiAlg_sq} gives $W_1(g_0)\le\psi_{\rm alg}(a)^2\le a/4$. For the second inequality set $x=(2a)^{1/8}\le0.747$. The second branch of the Bellman bound gives
+$2\psi_{\rm alg}(a)\le x^4(1.85x^3-0.72x^8)\le0.707x^4$.
+Use $x^3\le0.747^2x$ and the lower tangent to $x^8$ at $0.747$. Consequently
+\[
+ \E[t^2]\le a(0.048+0.25s+0.75s^2)<aCs,\qquad
+ C=\begin{cases}0.86&\rho\le0.4,\\0.79&\rho>0.4.\end{cases}
+\]
+The strict comparisons follow by checking the endpoints of each interval.
+
+We use the second-order comparison of Ky~\cite[Appendix~E.4.2]{Ky2026},
+expressed in our normalization of $D$.
+Write $p=\sqrt{(1+\rho)/2}$, $q=\sqrt{(1-\rho)/2}$, $N=4pq(p+q)$ and $K=s/N$. The square-root terms in $P$ give
+\[
+ P(t)\ge D(\rho)+Kt-\big[(1-t)A+tB\big]t^2,\quad
+ A=\frac{1+s}{32}(p^{-3}+q^{-3}),\quad B=D(\rho)-1+K.
+\]
+Indeed for $u=\sqrt{(1-t)y^2+tz^2}$, with $y>0$ and $z\ge0$, the loss below the tangent is $t^2(z^2-y^2)^2/(2y(y+u)^2)$. Use $u\ge(1-t)y+tz$ and convexity of the reciprocal square. Sum over $y\in\{p,q\}$ and $z\in\{0,1\}$ and divide by two.
+
+Both $CNA$ and $CNB$ are at most one. For the first, use
+$NA=(1+s)(1+2pq)(1-pq)/(8p^2q^2)$, $4p^2q^2=1-s$ and $(1+2pq)(1-pq)\le1.09$ since $pq\ge0.39$. For the second, $NB=1+2x^3+x^4$ with $x=p+q-1\in[0,0.4]$. Thus $CN(\E[D(Z)]-D(\rho))\ge Csa-\E[t^2]>0$. This proves the claim since $D(m)\le\sqrt2$.
+\end{proof}
+
+Consequently, the remaining monotone functions satisfy $w<37/40$.
+The importance of this separation is uniformity. The next argument
+uses one set of coefficients for a whole interval of means. It no
+longer has to distinguish a coordinate from functions that disagree
+with it on an arbitrarily small fraction of the cube.
